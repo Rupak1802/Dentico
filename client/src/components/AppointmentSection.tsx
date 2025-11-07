@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { Calendar, Clock, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import appointmentImg from "@assets/generated_images/Dentist_patient_consultation_scene_3048d9f5.png";
 
 export default function AppointmentSection() {
@@ -26,22 +28,38 @@ export default function AppointmentSection() {
   });
   const { toast } = useToast();
 
+  const createAppointmentMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      const response = await apiRequest("POST", "/api/appointments", data);
+      return await response.json();
+    },
+    onSuccess: (data) => {
+      toast({
+        title: "Appointment Requested!",
+        description: `We'll contact you shortly to confirm your appointment for ${data.appointment.date} at ${data.appointment.time}.`,
+      });
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        date: "",
+        time: "",
+        treatment: "",
+        message: "",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to book appointment. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Appointment booked:', formData);
-    toast({
-      title: "Appointment Requested!",
-      description: "We'll contact you shortly to confirm your appointment.",
-    });
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      date: "",
-      time: "",
-      treatment: "",
-      message: "",
-    });
+    createAppointmentMutation.mutate(formData);
   };
 
   return (
@@ -187,9 +205,16 @@ export default function AppointmentSection() {
                 size="lg"
                 className="w-full rounded-xl"
                 data-testid="button-submit-appointment"
+                disabled={createAppointmentMutation.isPending}
               >
-                <CheckCircle2 className="mr-2 h-5 w-5" />
-                Request Appointment
+                {createAppointmentMutation.isPending ? (
+                  <>Processing...</>
+                ) : (
+                  <>
+                    <CheckCircle2 className="mr-2 h-5 w-5" />
+                    Request Appointment
+                  </>
+                )}
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">
