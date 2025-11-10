@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Heart } from "lucide-react";
+import { Link } from "wouter";
 import heroImage from "@assets/generated_images/Hero_smiling_patient_image_03b566a2.png";
 
 export default function HeroSection() {
@@ -26,24 +27,26 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                size="lg" 
-                className="rounded-xl px-8 py-6 text-base"
-                data-testid="button-book-appointment"
-                onClick={() => console.log('Book Appointment clicked')}
-              >
-                Book Appointment
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg"
-                className="rounded-xl px-8 py-6 text-base bg-white/40 backdrop-blur border-primary/20"
-                data-testid="button-learn-more"
-                onClick={() => console.log('Learn More clicked')}
-              >
-                Learn More
-              </Button>
+              <Link href="/appointment">
+                <Button 
+                  size="lg" 
+                  className="rounded-xl px-8 py-6 text-base"
+                  data-testid="button-book-appointment"
+                >
+                  Book Appointment
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+              <Link href="/treatments">
+                <Button 
+                  variant="outline" 
+                  size="lg"
+                  className="rounded-xl px-8 py-6 text-base bg-white/40 backdrop-blur border-primary/20"
+                  data-testid="button-learn-more"
+                >
+                  Learn More
+                </Button>
+              </Link>
             </div>
 
             <div className="flex items-center gap-8 pt-4 text-sm text-muted-foreground">

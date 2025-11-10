@@ -8,9 +8,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">D</span>
-              </div>
+              <img 
+                src="/dentico-logo.svg" 
+                alt="Dentico Logo" 
+                className="w-10 h-10"
+              />
               <span className="text-2xl font-bold" style={{ fontFamily: 'Poppins, sans-serif' }}>
                 Dentico
               </span>
@@ -49,23 +51,28 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="#practice" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-practice">
+                <Link href="/our-practice" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-practice">
                   Our Practice
                 </Link>
               </li>
               <li>
-                <Link href="#treatments" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-treatments">
+                <Link href="/treatments" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-treatments">
                   Treatments
                 </Link>
               </li>
               <li>
-                <Link href="#appointment" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-appointment">
+                <Link href="/products" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-products">
+                  Products
+                </Link>
+              </li>
+              <li>
+                <Link href="/appointment" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-appointment">
                   Book Appointment
                 </Link>
               </li>
               <li>
-                <Link href="#privacy" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-privacy">
-                  Privacy Policy
+                <Link href="/contact" className="text-background/80 hover:text-background transition-colors" data-testid="link-footer-contact">
+                  Contact Us
                 </Link>
               </li>
             </ul>

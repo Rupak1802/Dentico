@@ -1,5 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 const benefits = [
   "Improved oral hygiene and easier cleaning",
@@ -38,15 +39,16 @@ export default function HealthBenefitsSection() {
             ))}
           </div>
 
-          <Button
-            size="lg"
-            variant="outline"
-            className="rounded-xl px-8 py-6 text-base bg-primary-foreground/10 backdrop-blur border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/20"
-            data-testid="button-learn-benefits"
-            onClick={() => console.log('Learn About Benefits clicked')}
-          >
-            Learn More About Our Treatments
-          </Button>
+          <Link href="/treatments">
+            <Button
+              size="lg"
+              variant="outline"
+              className="rounded-xl px-8 py-6 text-base bg-primary-foreground/10 backdrop-blur border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/20"
+              data-testid="button-learn-benefits"
+            >
+              Learn More About Our Treatments
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

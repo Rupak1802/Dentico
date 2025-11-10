@@ -2,6 +2,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import orthodonticsImg from "@assets/generated_images/Orthodontics_product_photo_e30e920e.png";
 import toothBrushImg from "@assets/generated_images/Tooth_brush_product_dabf558b.png";
 import dentalBracesImg from "@assets/generated_images/Dental_braces_product_8a496bd0.png";
@@ -98,16 +99,17 @@ export default function ProductsSection() {
         </div>
 
         <div className="text-center mt-12">
-          <Button
-            variant="outline"
-            size="lg"
-            className="rounded-xl bg-white/10 backdrop-blur border-white/20 text-white hover:bg-white/20"
-            data-testid="button-see-all-products"
-            onClick={() => console.log('See all products clicked')}
-          >
-            See all products
-            <ArrowRight className="ml-2 h-5 w-5" />
-          </Button>
+          <Link href="/products">
+            <Button
+              variant="outline"
+              size="lg"
+              className="rounded-xl bg-white/10 backdrop-blur border-white/20 text-white hover:bg-white/20"
+              data-testid="button-see-all-products"
+            >
+              See all products
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

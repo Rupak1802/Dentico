@@ -4,7 +4,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Award, Users, Heart, Clock } from "lucide-react";
 import { Link } from "wouter";
-import practiceImg from "@assets/generated_images/Modern_dental_clinic_interior_b457e12c.png";
 
 export default function OurPractice() {
   return (
@@ -54,13 +53,14 @@ export default function OurPractice() {
               </div>
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-chart-2/20 rounded-2xl blur-3xl"></div>
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                  <img
-                    src={practiceImg}
-                    alt="Modern dental clinic interior"
-                    className="w-full h-auto object-cover"
-                    data-testid="img-practice"
-                  />
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/10 to-chart-2/10 aspect-video flex items-center justify-center">
+                  <div className="text-center p-8">
+                    <div className="w-24 h-24 mx-auto mb-4 bg-primary/20 rounded-full flex items-center justify-center">
+                      <Award className="h-12 w-12 text-primary" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-foreground mb-2">Modern Dental Clinic</h3>
+                    <p className="text-muted-foreground">State-of-the-art facilities for your comfort</p>
+                  </div>
                 </div>
               </div>
             </div>

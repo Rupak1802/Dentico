@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Smile, Shield, Sparkles, Layers } from "lucide-react";
+import { Link } from "wouter";
 
 const treatments = [
   {
@@ -79,16 +80,14 @@ export default function TreatmentsSection() {
                 <CardDescription className="text-sm leading-relaxed">
                   {treatment.description}
                 </CardDescription>
-                <button
-                  className="mt-4 text-primary font-medium text-sm hover:underline"
-                  data-testid={`button-learn-treatment-${index}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    console.log(`Learn more about ${treatment.title}`);
-                  }}
-                >
-                  Learn More →
-                </button>
+                <Link href="/treatments">
+                  <button
+                    className="mt-4 text-primary font-medium text-sm hover:underline"
+                    data-testid={`button-learn-treatment-${index}`}
+                  >
+                    Learn More →
+                  </button>
+                </Link>
               </CardContent>
             </Card>
           ))}
